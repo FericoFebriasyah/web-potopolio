@@ -1,0 +1,403 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FERLIO</title>
+    <link rel="stylesheet" href="{% static 'templatemo-amber-folio.css' %}">
+<!--
+
+TemplateMo 615 Amber Folio
+
+https://templatemo.com/tm-615-amber-folio
+
+-->
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <nav>
+            <a href="#home" class="logo">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 20C16.4 20 20 16.4 20 12C20 7.6 16.4 4 12 4C7.6 4 4 7.6 4 12C4 16.4 7.6 20 12 20M12 2C18.5 2 22 6.5 22 12C22 17.5 17.5 22 12 22C6.5 22 2 17.5 2 12C2 6.5 6.5 2 12 2M14.3 16.2L12 10L9.7 16.2L7 11.3L11.3 7L16.2 9.7L14.3 16.2M8.8 17L12 8L15.2 17L20 12L15.2 7L12 15L8.8 7L4 12L8.8 17Z"/>
+                </svg>
+                FERLIO
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portfolio">News</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#mahasiswa">Visitor</a></li>
+                <li><a href="#lokasi">Studio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-shapes">
+            <div class="floating-accent accent-1"></div>
+            <div class="floating-accent accent-2"></div>
+            <div class="floating-accent accent-3"></div>
+        </div>
+        <div class="hero-content reveal">
+            <h1 class="hero-title">WELCOME TO FELRIO WEB</h1>
+            <p class="hero-subtitle">Mengubah ide-ide liar menjadi karya digital yang nyata.</p>
+            <p class="hero-subtitle">Mari lihat apa yang bisa kita ciptakan bersama</p>
+            <a href="{% url 'admin:index' %}"  class="cta-button">ADMIN</a>
+        </div>
+    </section>
+
+    <section class="portfolio-section" id="portfolio">
+        <div class="section-header reveal">
+            <h2 class="section-title">Berita Terkini</h2>
+            <p class="section-subtitle">Geser untuk memilih, lalu tekan tombol 👁️ di bawah untuk membaca detail</p>
+        </div>
+
+       <div class="coverflow-wrapper">
+            <div class="coverflow-container" id="coverflowContainer">
+                
+                {% for berita in daftar_berita %}
+                <div class="coverflow-item" data-index="{{ forloop.counter0 }}" style="border-radius: 15px; overflow: hidden;">
+                    <img src="{{ berita.gambar.url }}" alt="{{ berita.judul }}" class="portfolio-image" style="width: 100%; height: 100%; object-fit: cover;">
+                    
+                    <div style="display: none;">
+                        <span class="portfolio-category">{{ berita.kategori }}</span>
+                        <span class="portfolio-title">{{ berita.judul }}</span>
+                        <span class="full-desc-hidden">{{ berita.deskripsi }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <div class="coverflow-controls" style="display: flex; align-items: center; justify-content: center; gap: 20px;">
+                <button class="control-btn" id="prevBtn">‹</button>
+                
+                <button id="bacaBeritaBtn" title="Lihat Detail Berita" style="background-color: #ff9900; color: #15161b; width: 55px; height: 55px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 15px rgba(255, 153, 0, 0.4); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                    <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </button>
+                
+                <button class="control-btn" id="nextBtn">›</button>
+                
+                <button class="control-btn" id="playPauseBtn" style="display: none;">▶</button>
+            </div>
+
+            <div class="indicators" id="indicators">
+                {% for berita in daftar_berita %}
+                <div class="indicator {% if forloop.first %}active{% endif %}" data-index="{{ forloop.counter0 }}"></div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <div id="beritaModal" style="display: none; position: fixed; z-index: 999999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(10, 10, 15, 0.95); backdrop-filter: blur(8px); overflow: auto; opacity: 0; transition: opacity 0.3s ease;">
+        <span id="closeModal" style="position: absolute; top: 20px; right: 30px; color: white; font-size: 45px; cursor: pointer; transition: 0.3s;">&times;</span>
+        
+        <div style="margin: 5% auto; max-width: 800px; width: 90%; background: #15161b; border-radius: 15px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.8);">
+            <div style="width: 100%; height: 40vh; background: #000; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+                <img id="modalImg" src="" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="padding: 40px;">
+                <div id="modalCategory" style="color: #ff9900; font-weight: bold; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 15px;"></div>
+                <h2 id="modalTitle" style="color: white; font-size: 28px; margin-top: 0; margin-bottom: 20px;"></h2>
+                <p id="modalDesc" style="color: #ccc; line-height: 1.8; font-size: 16px;"></p>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-container reveal">
+            <div class="about-image">
+                <img src="{% static 'images/profil.jpeg' %}" alt="Photographer">
+            </div>
+            <div class="about-content">
+                <h2>About the Artis Behind this Web</h2>
+                <p>Hello! I am Ferico Febriansyah, an Informatics student at STTR Cepu with a profound passion for backend development and system architecture. My journey in tech is driven by an insatiable curiosity to build efficient, scalable, and robust applications.</p>
+                <p>Focusing primarily on Python, Django, and Java, I thrive in crafting logical solutions to complex problems. Whether it's designing clean database structures or troubleshooting intricate bugs in a Linux environment, I find deep satisfaction in turning lines of code into functional, real-world solutions.</p>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">4th</div>
+                        <div class="stat-label">Semester</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3+</div>
+                        <div class="stat-label">Tech Stacks</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">99+</div>
+                        <div class="stat-label">Bugs Fixed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section" id="mahasiswa">
+        <div class="services-container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Visitor Data</h2>
+                <p class="section-subtitle">Daftar pengunjung website yang terdaftar di sistem</p>
+            </div>
+
+            <div class="reveal" style="width: 100%; overflow-x: auto; background: rgba(0, 0, 0, 0.4); padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                
+                <table style="width: 100%; border-collapse: collapse; text-align: left; color: white; min-width: 600px;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #ff9900;">
+                            <th style="padding: 15px; color: #ff9900; font-weight: bold; letter-spacing: 1px;">ID</th>
+                            <th style="padding: 15px; color: #ff9900; font-weight: bold; letter-spacing: 1px;">FULL NAME</th>
+                            <th style="padding: 15px; color: #ff9900; font-weight: bold; letter-spacing: 1px;">HANDPHONE</th>
+                            <th style="padding: 15px; color: #ff9900; font-weight: bold; letter-spacing: 1px;">EMAIL</th>
+                            <th style="padding: 15px; color: #ff9900; font-weight: bold; letter-spacing: 1px;">JURUSAN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for orang in mahasiswa_list %}
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); transition: 0.3s;" onmouseover="this.style.backgroundColor='rgba(255,153,0,0.1)'" onmouseout="this.style.backgroundColor='transparent'">
+                            <td style="padding: 15px;">{{ orang.nim }}</td>
+                            <td style="padding: 15px;">{{ orang.nama }}</td>
+                            <td style="padding: 15px;">{{ orang.handphone }}</td>
+                            <td style="padding: 15px;">{{ orang.email }}</td>
+                            <td style="padding: 15px;">{{ orang.id_jurusan }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 40px; color: #888; font-style: italic;">There is no visitor today.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="lokasi" style="padding: 80px 0; background-color: #0d0f12;">
+     <div class="container">
+          <div class="row">
+               <div class="col-md-12 col-sm-12">
+                    <!-- Menghapus class text-center dan menambahkan text-align: left -->
+                    <div class="section-title" style="margin-bottom: 40px; text-align: left;">
+                         <h2 style="color: #ffffff; font-weight: 700; letter-spacing: 1px; font-size: 32px; margin-bottom: 15px;">
+                              OUR STUDIO
+                         </h2>
+                         <!-- Menghapus margin: 0 auto dan menyisipkan tag <br> -->
+                         <p style="color: #8892a3; font-size: 16px; line-height: 1.6;">
+                              Mari bertemu secara langsung untuk berdiskusi seputar ide project, pengembangan sistem, atau sekadar ngobrol soal teknologi.<br>
+                              Kunjungi area workspace saya di sini.
+                         </p>
+                    </div>
+               </div>
+               
+               <!-- Mengubah class menjadi col-md-12 agar rata kiri dan sejajar dengan teks -->
+               <div class="col-md-12 col-sm-12">
+                    <div style="overflow: hidden; padding-bottom: 45%; position: relative; height: 0; border-radius: 12px; border: 1px solid rgba(41, 202, 142, 0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                         
+                         <iframe src="https://maps.google.com/maps?q=STTR%20Cepu&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                         width="100%" height="100%" 
+                         style="border:0; position: absolute; top:0; left:0; filter: invert(90%) hue-rotate(180deg) brightness(80%) contrast(100%);" 
+                         allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                         
+                    </div>
+               </div>
+          </div>
+     </div>
+</section>
+
+    <!-- Contact Section (Terintegrasi dengan Django Backend) -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Let's create something beautiful together</p>
+            </div>
+
+            <!-- Bagian Info Kontak (Bawaan Template Amber) -->
+            <div class="contact-info reveal" style="margin-bottom: 50px;">
+                <a href="mailto:hello@capture.com" class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value">febriansyahferico1234gmai.com</div>
+                </a>
+
+                <a href="tel:+1234567890" class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6.62 10.79C8.06 13.62 10.38 15.94 13.21 17.38L15.41 15.18C15.69 14.9 16.08 14.82 16.43 14.93C17.55 15.3 18.75 15.5 20 15.5C20.55 15.5 21 15.95 21 16.5V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-label">Phone</div>
+                    <div class="contact-value">+62 822-3150-2934</div>
+                </a>
+
+                <a href="https://maps.app.goo.gl/5SyNEfVVZRc2Awgf8" target="_blank" rel="noopener" class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9S10.62 6.5 12 6.5S14.5 7.62 14.5 9S13.38 11.5 12 11.5Z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-label">Studio</div>
+                    <div class="contact-value">Kedungtuban</div>
+                </a>
+            </div>
+
+            <style>
+    /* Paksa semua input dan textarea di form agar bisa huruf kecil */
+    #newContactForm input, 
+    #newContactForm textarea {
+        text-transform: none !important; 
+    }
+</style>
+    <section class="contact-section" id="contact" style="padding: 100px 0; background-color: #0a0b0e;">
+        <div class="contact-container" style="max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+            
+            <div class="section-header reveal" style="text-align: center; margin-bottom: 60px;">
+                <h2 style="color: #ffffff; font-size: 36px; font-weight: 800; letter-spacing: 1px; margin-bottom: 10px;">Get In Touch</h2>
+                <p style="color: #8892a3; font-size: 16px;">Let's create something beautiful together</p>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: stretch;">
+                <div class="reveal" style="flex: 1.5; min-width: 300px; background: #15161b; padding: 40px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 15px 30px rgba(0,0,0,0.4);">
+                    
+                    {% if pesan_sukses %}
+                    <div style="background-color: rgba(74, 158, 107, 0.1); color: #4a9e6b; padding: 15px; text-align: center; border-radius: 8px; margin-bottom: 25px; border: 1px solid rgba(74, 158, 107, 0.3);">
+                        ✅ Thank you! Your message has been sent successfully.
+                    </div>
+                    {% endif %}
+
+                    <h3 style="color: white; font-size: 22px; margin-bottom: 25px;">Send a Message</h3>
+                    
+                    <form id="newContactForm" method="POST" action="#contact" style="display: flex; flex-direction: column; gap: 20px;">
+                        {% csrf_token %} 
+                        
+                        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                            <input type="text" name="nama" placeholder="Your Name" required style="flex: 1; padding: 16px 20px; background: #0d0f12; border: 1px solid #2a2b33; color: white; border-radius: 10px; outline: none; transition: all 0.3s ease; min-width: 200px;" onfocus="this.style.borderColor='#ff9900'; this.style.boxShadow='0 0 10px rgba(255,153,0,0.2)'" onblur="this.style.borderColor='#2a2b33'; this.style.boxShadow='none'">         
+                            
+                            <input type="email" name="email" placeholder="Your Email" required style="flex: 1; padding: 16px 20px; background: #0d0f12; border: 1px solid #2a2b33; color: white; border-radius: 10px; outline: none; transition: all 0.3s ease; min-width: 200px;" onfocus="this.style.borderColor='#ff9900'; this.style.boxShadow='0 0 10px rgba(255,153,0,0.2)'" onblur="this.style.borderColor='#2a2b33'; this.style.boxShadow='none'">
+                        </div>
+                        
+                        <textarea name="isi_pesan" placeholder="How can we help you?" rows="6" required style="padding: 16px 20px; background: #0d0f12; border: 1px solid #2a2b33; color: white; border-radius: 10px; width: 100%; resize: vertical; outline: none; transition: all 0.3s ease;" onfocus="this.style.borderColor='#ff9900'; this.style.boxShadow='0 0 10px rgba(255,153,0,0.2)'" onblur="this.style.borderColor='#2a2b33'; this.style.boxShadow='none'"></textarea>              
+                        
+                        <button type="submit" style="background: linear-gradient(135deg, #ff9900, #ff7700); color: #000; font-weight: 800; padding: 16px 40px; border-radius: 30px; border: none; cursor: pointer; font-size: 16px; align-self: flex-end; text-transform: uppercase; letter-spacing: 1.5px; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 25px rgba(255, 153, 0, 0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2C22 19.4 19.4 22 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2M7.6 4C5.61 4 4 5.61 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4C18.39 20 20 18.39 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5C17.94 5.5 18.5 6.06 18.5 6.75S17.94 8 17.25 8S16 7.44 16 6.75S16.56 5.5 17.25 5.5M12 7C14.76 7 17 9.24 17 12S14.76 17 12 17S7 14.76 7 12S9.24 7 12 7M12 9C10.34 9 9 10.34 9 12S10.34 15 12 15S15 13.66 15 12S13.66 9 12 9Z"/>
+                    </svg>
+                </a>
+                <a href="https://facebook.com/templatemo" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96C18.34 21.21 22 17.06 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/>
+                    </svg>
+                </a>
+                <a href="https://x.com/minthu" target="_blank" rel="noopener" class="social-link" aria-label="Twitter">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22.46 6C21.69 6.35 20.86 6.58 20 6.69C20.88 6.16 21.56 5.32 21.88 4.31C21.05 4.81 20.13 5.16 19.16 5.36C18.37 4.5 17.26 4 16 4C13.65 4 11.73 5.92 11.73 8.29C11.73 8.63 11.77 8.96 11.84 9.27C8.28 9.09 5.11 7.38 3 4.79C2.63 5.42 2.42 6.16 2.42 6.94C2.42 8.43 3.17 9.75 4.33 10.5C3.62 10.5 2.96 10.3 2.38 10V10.03C2.38 12.11 3.86 13.85 5.82 14.24C5.46 14.34 5.08 14.39 4.69 14.39C4.42 14.39 4.15 14.36 3.89 14.31C4.43 16 6 17.26 7.89 17.29C6.43 18.45 4.58 19.13 2.56 19.13C2.22 19.13 1.88 19.11 1.54 19.07C3.44 20.29 5.74 21 8.23 21C16 21 20.33 14.46 20.33 8.79C20.33 8.6 20.33 8.42 20.32 8.23C21.16 7.63 21.88 6.87 22.46 6Z"/>
+                    </svg>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 3C19.55 3 20.05 3.21 20.41 3.59C20.79 3.95 21 4.45 21 5V19C21 19.55 20.79 20.05 20.41 20.41C20.05 20.79 19.55 21 19 21H5C4.45 21 3.95 20.79 3.59 20.41C3.21 20.05 3 19.55 3 19V5C3 4.45 3.21 3.95 3.59 3.59C3.95 3.21 4.45 3 5 3H19M18.5 18.5V13.2C18.5 11.87 17.45 10.82 16.12 10.82C15.21 10.82 14.46 11.37 14.17 12.15V11H11.5V18.5H14.17V13.57C14.17 12.82 14.79 12.2 15.54 12.2C16.29 12.2 16.91 12.82 16.91 13.57V18.5H18.5M6.88 9.57C7.63 9.57 8.25 8.96 8.25 8.21C8.25 7.46 7.63 6.84 6.88 6.84C6.13 6.84 5.5 7.46 5.5 8.21C5.5 8.96 6.13 9.57 6.88 9.57M8.21 18.5V11H5.5V18.5H8.21Z"/>
+                    </svg>
+                </a>
+            </div>
+            <p class="footer-text">
+                © 2026 Amber Folio Photography. All rights reserved.<br>
+                Design: <a href="https://templatemo.com" target="_blank" rel="noopener">TemplateMo</a>
+            </p>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const btnBaca = document.getElementById("bacaBeritaBtn");
+            const modal = document.getElementById("beritaModal");
+            const closeBtn = document.getElementById("closeModal");
+
+            // Event saat tombol BACA diklik
+            btnBaca.addEventListener("click", function(e) {
+                e.preventDefault();
+
+                // 1. Cari titik indikator mana yang sedang 'active' saat ini
+                const activeIndicator = document.querySelector('.indicator.active');
+                if(!activeIndicator) return;
+
+                // 2. Ambil angka index-nya
+                const activeIndex = activeIndicator.getAttribute('data-index');
+
+                // 3. Cari kartu berita yang index-nya sama dengan indikator
+                const activeCard = document.querySelector(`.coverflow-item[data-index="${activeIndex}"]`);
+                if(!activeCard) return;
+
+                // 4. Ekstrak datanya (Ganti innerText jadi textContent)
+                const imgSrc = activeCard.querySelector('img').src;
+                const category = activeCard.querySelector('.portfolio-category').textContent;
+                const title = activeCard.querySelector('.portfolio-title').textContent;
+                const desc = activeCard.querySelector('.full-desc-hidden').textContent;
+
+                // 5. Masukkan ke dalam Modal
+                document.getElementById('modalImg').src = imgSrc;
+                document.getElementById('modalCategory').innerText = category;
+                document.getElementById('modalTitle').innerText = title;
+                document.getElementById('modalDesc').innerText = desc;
+
+                // 6. Tampilkan Modal
+                modal.style.display = "block";
+                setTimeout(() => modal.style.opacity = "1", 10);
+                document.body.style.overflow = "hidden"; // Kunci scroll layar belakang
+            });
+
+            // Tutup Modal
+            function tutupModal() {
+                modal.style.opacity = "0";
+                setTimeout(() => {
+                    modal.style.display = "none";
+                    document.body.style.overflow = ""; // Buka lagi scroll layar
+                }, 300);
+            }
+
+            closeBtn.addEventListener("click", tutupModal);
+            
+            // Tutup modal kalau area luar di klik
+            window.addEventListener("click", function(e) {
+                if(e.target == modal) tutupModal();
+            });
+        });
+    </script>
+    <script src="{% static 'templatemo-amber-script.js' %}"></script>
+</body>
+</html>
